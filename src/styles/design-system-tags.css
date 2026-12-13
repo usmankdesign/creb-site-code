@@ -1,0 +1,83 @@
+/* ==========================================================================
+   CREB Design System — global tag styles + rich text
+   What: binds bare HTML tags (h1–h6, p, a, lists, blockquote) and Webflow
+   Rich Text children to the design tokens. Webflow's API can only style the
+   body tag, so the other tag selectors live here.
+   Rules: tokens only (Webflow variables via their CSS names), no raw values.
+   Tag selectors have the lowest specificity, so any creb-type-* class wins.
+   Body (font, colour, size, leading) is set in Webflow on the body tag.
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--_typography---font-family--font-heading);
+  font-weight: var(--_typography---font-weight--weight-regular);
+  color: inherit;
+}
+h1, h2, h3 {
+  line-height: var(--_typography---type-leading--heading);
+  letter-spacing: var(--_typography---type-tracking--heading);
+}
+h4, h5, h6 {
+  line-height: var(--_typography---type-leading--heading-sm);
+  letter-spacing: var(--_typography---type-tracking--heading-sm);
+}
+h1 { font-size: var(--_typography---type-size--h1); }
+h2 { font-size: var(--_typography---type-size--h2); }
+h3 { font-size: var(--_typography---type-size--h3); }
+h4 { font-size: var(--_typography---type-size--h4); }
+h5 { font-size: var(--_typography---type-size--h5); }
+h6 { font-size: var(--_typography---type-size--h6); }
+
+p { margin: 0; }
+
+a {
+  color: var(--_creb-color---text--brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+ul, ol {
+  margin: 0;
+  padding-left: var(--_creb-space---space--24);
+}
+
+blockquote {
+  margin: 0;
+  padding: 0 0 0 var(--_creb-space---space--24);
+  border-left: 2px solid var(--_creb-color---border--strong);
+  font-family: var(--_typography---font-family--font-heading);
+  font-size: var(--_typography---type-size--subtitle);
+  line-height: var(--_typography---type-leading--heading-sm);
+}
+
+:focus-visible {
+  outline: 2px solid var(--_creb-color---focus--ring);
+  outline-offset: 2px;
+}
+
+/* Dark sections: no overrides needed. creb-surface-inverse / -brand apply the
+   CREB Color "Inverse" variable mode in Webflow, so every token above flips. */
+
+/* Rich Text: flow spacing between children (rich text has no wrappers) */
+.w-richtext > * + * { margin-top: var(--_creb-space---stack--sm); }
+.w-richtext > * + :is(h2, h3) { margin-top: var(--_creb-space---stack--lg); }
+.w-richtext > * + :is(h4, h5, h6) { margin-top: var(--_creb-space---stack--md); }
+.w-richtext li + li { margin-top: var(--_creb-space---stack--xs); }
+.w-richtext :is(p, li) {
+  font-size: var(--_typography---type-size--body-lg);
+  line-height: var(--_typography---type-leading--body);
+  color: var(--_creb-color---text--secondary);
+}
+.w-richtext :is(strong, b) {
+  font-weight: var(--_typography---font-weight--weight-semibold);
+  color: var(--_creb-color---text--primary);
+}
+.w-richtext :is(h1, h2, h3, h4, h5, h6) { color: var(--_creb-color---text--primary); }
+.w-richtext figure { margin-top: var(--_creb-space---stack--lg); margin-bottom: var(--_creb-space---stack--lg); }
+.w-richtext figcaption {
+  margin-top: var(--_creb-space---space--8);
+  font-size: var(--_typography---type-size--caption);
+  line-height: var(--_typography---type-leading--small);
+  color: var(--_creb-color---text--tertiary);
+}

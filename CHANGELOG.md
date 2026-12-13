@@ -2,6 +2,11 @@
 
 Each version is a git tag served by jsDelivr. To roll back, point the Webflow head/footer tags at an earlier version and republish.
 
+## v1.1.0 — 2026-12-13
+- New `styles/design-system-tags.css`: binds bare HTML tags (h1–h6, p, a, lists, blockquote), the global focus ring and Webflow Rich Text children to the CREB design tokens (Webflow variables). Webflow's API can only style the body tag, so these live here.
+- Loads first, so any `creb-type-*` class or feature stylesheet still wins.
+- No JS changes.
+
 ## v1.0.2 — 2026-11-13
 - Fixed hover tabs not working: the code looked for `.co-tab-wrapper`, but the Webflow class is `.co-tab-wrap`. Tabs now open/close on the homepage (4 sets) and /is-creb-legit.
 - Tab body is now found by `.co-tab-body-copy` first, then `.co-tab-body`, then the first `<p>`.
