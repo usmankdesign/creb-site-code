@@ -4,9 +4,6 @@
    Head code (render-blocking, so components never flash unstyled).
    ========================================================================== */
 
-/* Design system (first, lowest priority) */
-@import './styles/design-system-tags.css';
-
 /* Navigation */
 @import './styles/nav.css';
 
